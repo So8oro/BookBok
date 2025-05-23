@@ -20,9 +20,9 @@ from django.urls import path, include
 urlpatterns = [
     path('admin/', admin.site.urls),
     # 앱 별 url 설정
-    path('api/v1/accounts/', include('accounts.urls')),
+    # path('api/v1/accounts/', include('accounts.urls')),
     path('api/v1/books/', include('books.urls')),
-    path('api/v1/quotes/', include('quotes.urls')),
-    path('api/v1/threads/', include('threads.urls')),
-    path('api/v1/authors/', include('authors.urls')),
+    # path('api/v1/quotes/', include('quotes.urls')),
+    # path('api/v1/threads/', include('threads.urls')),
+    # path('api/v1/authors/', include('authors.urls')),
 ]

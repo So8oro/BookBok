@@ -18,7 +18,7 @@ class Book(models.Model):
     isbn = models.CharField(max_length=13)
     pub_date = models.DateField()
     customer_review_rank = models.IntegerField()
-    subtitle = models.CharField(max_length=100, blank=True)
+    subTitle = models.CharField(max_length=100, blank=True)
 
 
 class Tag(models.Model):
