@@ -1,0 +1,47 @@
+import { createRouter, createWebHistory } from 'vue-router'
+import LandingView from '@/views/LandingView.vue'
+import ThreadsListView from '@/views/ThreadsListView.vue'
+import ThreadDetailView from '@/views/ThreadDetailView.vue'
+import ThreadWriteView from '@/views/ThreadWriteView.vue'
+import BooksListView from '@/views/BooksListView.vue'
+import BookDetailView from '@/views/BookDetailView.vue'
+
+const router = createRouter({
+  history: createWebHistory(import.meta.env.BASE_URL),
+  routes: [
+    {
+      path: '/',
+      name: 'main',
+      component: LandingView,
+    },
+    {
+      path: '/threads',
+      name: 'threads',
+      component: ThreadsListView,
+    },
+    {
+      path: '/threads/:threadId',
+      name: 'thread',
+      component: ThreadDetailView,
+    },
+    {
+      path: '/threads/:bookId/write',
+      name: 'threadWrite',
+      component: ThreadWriteView,
+    },
+    {
+      path: '/books',
+      name: 'books',
+      component: BooksListView
+    },
+    {
+      path: '/books/:bookId',
+      name: 'book',
+      component: BookDetailView
+    }
+
+  ],
+})
+
+export default router
+
