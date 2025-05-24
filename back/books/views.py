@@ -1,14 +1,34 @@
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
-from .serializers import BookSerializer
-from .models import Book
+from rest_framework import status
+from .serializers import BookSerializer, CategorySerializer
+from .models import Book, Category
 
 # Create your views here.
 
-
-# @api_view(['GET'])
-@api_view()
+# 카테고리가 있는 경우, 해당 카테고리만 필터링
+@api_view(['GET'])
 def book_list(request):
-    articles = Book.objects.all()
-    serializer = BookSerializer(articles, many=True)
+    category_id = request.GET.get('category')
+    if category_id:
+        books = Book.objects.filter(category__id=category_id)
+    else:
+        books = Book.objects.all()
+    serializer = BookSerializer(books, many=True)
+    return Response(serializer.data)
+
+@api_view(['GET'])
+def category_list(request):
+    categories = Category.objects.all()
+    serializer = CategorySerializer(categories, many=True)
+    return Response(serializer.data)
+
+@api_view(['GET'])
+def book_detail(request, pk):
+    try:
+        book = Book.objects.get(pk=pk)
+    except Book.DoesNotExist:
+        return Response({'error': 'Book not found'}, status=status.HTTP_404_NOT_FOUND)
+
+    serializer = BookSerializer(book)
     return Response(serializer.data)

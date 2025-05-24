@@ -1,26 +1,25 @@
 <template>
-  <div>
-    <h3>{{ targetBook.fields.title }}</h3>
-    <button @click="goToThread(targetBook.pk)">Thread 작성 룰루랄라</button>
-    <br>
-    <br>
-    <img :src="targetBook.fields.cover" alt=""  style="width: 200px; height: auto;" >
-    <p>{{ targetBook.fields.description }}</p>
-    <p><b>출판사: </b>{{ targetBook.fields.publisher }}</p>
-    <p><b>출판일: </b>{{ targetBook.fields.pub_date }}</p>
-    <p><b>ISBN: </b>{{ targetBook.fields.isbn }}</p>
-    <p><b>고객 리뷰 평점: </b>{{ targetBook.fields.customer_review_rank }}</p>
+  <div v-if="targetBook">
+    <h3>{{ targetBook.title }}</h3>
+    <button @click="goToThread(targetBook.id)">Thread 작성 룰루랄라</button>
+    <br><br>
+    <img :src="targetBook.cover" style="width: 200px;" />
+    <p>{{ targetBook.description }}</p>
+    <p><b>출판사:</b> {{ targetBook.publisher }}</p>
+    <p><b>출판일:</b> {{ targetBook.pub_date }}</p>
+    <p><b>ISBN:</b> {{ targetBook.isbn }}</p>
+    <p><b>고객 리뷰 평점:</b> {{ targetBook.customer_review_rank }}</p>
 
     <h3>작가 정보</h3>
-    <h4>{{ targetBook.fields.author }}</h4>
-    <img :src="targetBook.fields.author_photo" alt="" style="width: 100px; height: auto;">
-    <p>{{ targetBook.fields.author_info }}</p>
-
-
+    <h4>{{ targetBook.author }}</h4>
+  </div>
+  <div v-else>
+    로딩 중...
   </div>
 </template>
 
 <script setup>
+  import { ref, onMounted } from 'vue'
   import { useRoute, useRouter } from 'vue-router';
   import { useBooksStore } from '@/stores/booksList';
 
@@ -28,9 +27,12 @@
   const router = useRouter()
   const store = useBooksStore()
 
-  const bookIdParam = route.params.bookId
+  const targetBook = ref(null)
+  const bookId = route.params.bookId
 
-  const targetBook = store.getBookByPk(bookIdParam)
+  onMounted(async () => {
+  targetBook.value = await store.getBookById(bookId)
+  })
   console.log(targetBook)
 
   const goToThread = (pk) => {
