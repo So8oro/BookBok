@@ -16,6 +16,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from rest_framework_simplejwt.views import (
+    TokenObtainPairView,
+    TokenRefreshView,
+)
+from accounts.views import CustomTokenObtainPairView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -25,4 +30,7 @@ urlpatterns = [
     # path('api/v1/quotes/', include('quotes.urls')),
     # path('api/v1/threads/', include('threads.urls')),
     # path('api/v1/authors/', include('authors.urls')),
+    path('api/v1/token/', CustomTokenObtainPairView.as_view(), name='token_obtain_pair'),  # 로그인
+    path('api/v1/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'), # 토큰 갱신
+    path('api/v1/accounts/', include('accounts.urls')),
 ]

@@ -5,6 +5,8 @@ import ThreadDetailView from '@/views/ThreadDetailView.vue'
 import ThreadWriteView from '@/views/ThreadWriteView.vue'
 import BooksListView from '@/views/BooksListView.vue'
 import BookDetailView from '@/views/BookDetailView.vue'
+import LoginView from '@/views/LoginView.vue'
+import RegisterView from '@/views/RegisterView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -13,6 +15,16 @@ const router = createRouter({
       path: '/',
       name: 'main',
       component: LandingView,
+    },
+    {
+      path: '/login',
+      name: 'login',
+      component: LoginView,
+    },
+    {
+      path: '/register',
+      name: 'register',
+      component: RegisterView,
     },
     {
       path: '/threads',

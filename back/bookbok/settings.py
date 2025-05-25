@@ -134,3 +134,12 @@ CORS_ALLOWED_ORIGINS = [
     'http://localhost:5173',  # Vue 개발서버 주소
     'http://localhost:5173',
 ]
+
+# 인증 방식 설정
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ),
+}
+
+AUTH_USER_MODEL = 'accounts.User'
