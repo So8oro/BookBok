@@ -33,4 +33,5 @@ urlpatterns = [
     path('api/v1/token/', CustomTokenObtainPairView.as_view(), name='token_obtain_pair'),  # 로그인
     path('api/v1/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'), # 토큰 갱신
     path('api/v1/accounts/', include('accounts.urls')),
+    path('api/v1/threads/', include('threads.urls')),
 ]

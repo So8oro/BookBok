@@ -1,21 +1,20 @@
 <template>
-  <div>
+  <ul v-show="threads.length">
     <ThreadListItem
-      v-for="thread in store.threads"
+      v-for="thread in threads"
       :key="thread.id"
       :thread="thread"
     />
-  </div>
+  </ul>
 </template>
 
 <script setup>
-  import { useThreadsStore } from '@/stores/threadList';
-  import ThreadListItem from './ThreadListItem.vue';
+import ThreadListItem from './ThreadListItem.vue'
 
-  const store = useThreadsStore()
-
+defineProps({
+  threads: {
+    type: Array,
+    required: true,
+  },
+})
 </script>
-
-<style scoped>
-
-</style>

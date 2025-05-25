@@ -1,22 +1,18 @@
 <template>
-  <div>
-    <h4>{{ thread.title }}</h4>
-    <RouterLink
-      :to="{name : 'thread',
-      params:{'threadId': thread.id}}">
-        Detail
-    </RouterLink>
-    <p>{{ thread.content }}</p>
-    <hr>
-  </div>
+  <li>
+    <router-link :to="{ name: 'thread', params: { threadId: thread.id } }">
+      <strong>{{ thread.title }}</strong>
+    </router-link>
+    <p>작성자: {{ thread.user.nickname }}</p>
+    <p>{{ thread.content.slice(0, 50) }}...</p>
+  </li>
 </template>
 
 <script setup>
-  const props = defineProps({
-    thread: Object
-  })
+defineProps({
+  thread: {
+    type: Object,
+    required: true,
+  },
+})
 </script>
-
-<style scoped>
-
-</style>

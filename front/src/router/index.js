@@ -2,7 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import LandingView from '@/views/LandingView.vue'
 import ThreadsListView from '@/views/ThreadsListView.vue'
 import ThreadDetailView from '@/views/ThreadDetailView.vue'
-import ThreadWriteView from '@/views/ThreadWriteView.vue'
+import ThreadCreateView from '@/views/ThreadCreateView.vue'
 import BooksListView from '@/views/BooksListView.vue'
 import BookDetailView from '@/views/BookDetailView.vue'
 import LoginView from '@/views/LoginView.vue'
@@ -37,9 +37,9 @@ const router = createRouter({
       component: ThreadDetailView,
     },
     {
-      path: '/threads/:bookId/write',
-      name: 'threadWrite',
-      component: ThreadWriteView,
+      path: '/threads/create',
+      name: 'threadCreate',
+      component: ThreadCreateView,
     },
     {
       path: '/books',
