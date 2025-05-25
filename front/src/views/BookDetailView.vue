@@ -1,5 +1,5 @@
 <template>
-  <div v-if="targetBook">
+  <div v-if="targetBook && targetBook.author">
     <h3>{{ targetBook.title }}</h3>
     <button @click="goToThread(targetBook.id)">Thread 작성 룰루랄라</button>
     <br><br>
@@ -11,7 +11,10 @@
     <p><b>고객 리뷰 평점:</b> {{ targetBook.customer_review_rank }}</p>
 
     <h3>작가 정보</h3>
-    <h4>{{ targetBook.author }}</h4>
+    <h4>{{ targetBook.author.name }}</h4>
+    <img :src="targetBook.author.photo" alt="작가 사진" />
+    <p><b>작가 소개: </b>{{ targetBook.author.info }}</p>
+    
   </div>
   <div v-else>
     로딩 중...

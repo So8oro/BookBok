@@ -1,6 +1,6 @@
 <template>
   <div>
-    <h1>landingView</h1>
+    <h1>LandingView</h1>
   </div>
 </template>
 
