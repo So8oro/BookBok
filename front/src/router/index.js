@@ -32,14 +32,14 @@ const router = createRouter({
       component: ThreadsListView,
     },
     {
-      path: '/threads/:threadId',
-      name: 'thread',
-      component: ThreadDetailView,
-    },
-    {
       path: '/threads/create',
       name: 'threadCreate',
       component: ThreadCreateView,
+    },
+    {
+      path: '/threads/:threadId',
+      name: 'thread',
+      component: ThreadDetailView,
     },
     {
       path: '/books',

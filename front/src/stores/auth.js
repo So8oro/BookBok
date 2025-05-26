@@ -31,5 +31,30 @@ export const useAuthStore = defineStore('auth', {
       localStorage.removeItem('refresh')
       localStorage.removeItem('user')
     },
+    updateTokens(accessToken, refreshToken = null) {
+      this.accessToken = accessToken
+      if (refreshToken) {
+        this.refreshToken = refreshToken
+      }
+      this.isAuthenticated = true
+      
+      localStorage.setItem('access', accessToken)
+      if (refreshToken) {
+        localStorage.setItem('refresh', refreshToken)
+      }
+    },
+    checkAuthStatus() {
+      const token = localStorage.getItem('access')
+      const user = localStorage.getItem('user')
+      
+      if (token && user) {
+        this.accessToken = token
+        this.refreshToken = localStorage.getItem('refresh')
+        this.user = JSON.parse(user)
+        this.isAuthenticated = true
+      } else {
+        this.logout()
+      }
+    }
   },
 })

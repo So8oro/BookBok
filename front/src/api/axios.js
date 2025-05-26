@@ -37,14 +37,31 @@ api.interceptors.response.use(
           const newAccess = res.data.access
           localStorage.setItem('access', newAccess)
 
+          // Pinia store 업데이트 (동적 import로 순환 참조 방지)
+          const { useAuthStore } = await import('@/stores/auth')
+          const authStore = useAuthStore()
+          authStore.updateTokens(newAccess)
+
           originalRequest.headers.Authorization = `Bearer ${newAccess}`
           return api(originalRequest)
         } catch (refreshErr) {
-          localStorage.clear()
+          // Pinia store 업데이트 (동적 import로 순환 참조 방지)
+          const { useAuthStore } = await import('@/stores/auth')
+          const authStore = useAuthStore()
+          authStore.logout()
+          
           alert('세션이 만료되었습니다. 다시 로그인해주세요.')
           window.location.href = '/login'
           return Promise.reject(refreshErr)
         }
+      } else {
+        // refresh 토큰이 없는 경우
+        const { useAuthStore } = await import('@/stores/auth')
+        const authStore = useAuthStore()
+        authStore.logout()
+        
+        alert('로그인이 필요합니다.')
+        window.location.href = '/login'
       }
     }
 

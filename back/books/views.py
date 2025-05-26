@@ -1,7 +1,7 @@
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework import status
-from .serializers import BookSerializer, CategorySerializer
+from .serializers import BookSerializer, CategorySerializer, BookDetailSerializer
 from .models import Book, Category
 
 # Create your views here.
@@ -26,9 +26,9 @@ def category_list(request):
 @api_view(['GET'])
 def book_detail(request, pk):
     try:
-        book = Book.objects.get(pk=pk)
+        book = Book.objects.select_related('author').get(pk=pk)
     except Book.DoesNotExist:
         return Response({'error': 'Book not found'}, status=status.HTTP_404_NOT_FOUND)
 
-    serializer = BookSerializer(book)
+    serializer = BookDetailSerializer(book)
     return Response(serializer.data)
