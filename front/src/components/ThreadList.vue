@@ -1,11 +1,11 @@
 <template>
-  <ul v-show="threads.length">
+  <div v-if="threads.length" class="thread-list">
     <ThreadListItem
       v-for="thread in threads"
       :key="thread.id"
       :thread="thread"
     />
-  </ul>
+  </div>
 </template>
 
 <script setup>
@@ -18,3 +18,11 @@ defineProps({
   },
 })
 </script>
+
+<style scoped>
+.thread-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+</style>

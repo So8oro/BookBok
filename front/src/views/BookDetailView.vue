@@ -113,61 +113,77 @@ const getPreview = (content) => {
 
 <style scoped>
 .book-detail-container {
-  max-width: 900px;
+  max-width: 1000px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 2rem;
 }
 
 .book-info-section {
-  background-color: white;
-  border-radius: 8px;
-  padding: 30px;
-  margin-bottom: 30px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 15px;
+  padding: 2.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .book-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
-  padding-bottom: 15px;
-  border-bottom: 1px solid #eee;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #e2e8f0;
 }
 
 .book-header h3 {
   margin: 0;
-  color: #333;
-  font-size: 1.8em;
+  color: #2d3748;
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .create-thread-btn {
-  background-color: #007bff;
+  background: linear-gradient(135deg, #667eea, #764ba2);
   color: white;
   border: none;
-  padding: 10px 20px;
-  border-radius: 4px;
+  padding: 0.75rem 1.5rem;
+  border-radius: 25px;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
 }
 
 .create-thread-btn:hover {
-  background-color: #0056b3;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
 }
 
 .book-content {
   display: flex;
-  gap: 30px;
-  margin-bottom: 30px;
+  gap: 2rem;
+  margin-bottom: 2rem;
 }
 
 .book-cover {
   width: 200px;
   height: auto;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
   object-fit: contain;
   flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.book-cover:hover {
+  transform: scale(1.02);
 }
 
 .book-details {
@@ -175,30 +191,48 @@ const getPreview = (content) => {
 }
 
 .book-description {
-  line-height: 1.6;
-  color: #333;
-  margin-bottom: 20px;
+  line-height: 1.7;
+  color: #4a5568;
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+}
+
+.book-meta {
+  background: rgba(102, 126, 234, 0.05);
+  padding: 1.5rem;
+  border-radius: 10px;
+  border-left: 4px solid #667eea;
 }
 
 .book-meta p {
-  margin: 8px 0;
-  color: #666;
+  margin: 0.75rem 0;
+  color: #4a5568;
+  font-weight: 500;
+}
+
+.book-meta strong {
+  color: #2d3748;
 }
 
 .author-section {
-  border-top: 1px solid #eee;
-  padding-top: 20px;
+  border-top: 2px solid #e2e8f0;
+  padding-top: 2rem;
 }
 
 .author-section h4 {
-  margin: 0 0 15px 0;
-  color: #333;
+  margin: 0 0 1.5rem 0;
+  color: #2d3748;
+  font-size: 1.3rem;
+  font-weight: 600;
 }
 
 .author-info {
   display: flex;
-  gap: 20px;
+  gap: 1.5rem;
   align-items: flex-start;
+  background: rgba(102, 126, 234, 0.05);
+  padding: 1.5rem;
+  border-radius: 10px;
 }
 
 .author-photo {
@@ -207,105 +241,148 @@ const getPreview = (content) => {
   border-radius: 50%;
   object-fit: cover;
   background-color: #f8f9fa;
-  border: 2px solid #e9ecef;
+  border: 3px solid #667eea;
   flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.author-photo:hover {
+  transform: scale(1.05);
 }
 
 .author-details h5 {
-  margin: 0 0 10px 0;
-  color: #333;
+  margin: 0 0 0.75rem 0;
+  color: #2d3748;
+  font-size: 1.2rem;
+  font-weight: 600;
 }
 
 .author-details p {
   margin: 0;
-  color: #666;
-  line-height: 1.5;
+  color: #4a5568;
+  line-height: 1.6;
 }
 
 .threads-section {
-  background-color: white;
-  border-radius: 8px;
-  padding: 30px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 15px;
+  padding: 2.5rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .threads-section h3 {
-  margin: 0 0 20px 0;
-  color: #333;
-  border-bottom: 1px solid #eee;
-  padding-bottom: 10px;
+  margin: 0 0 2rem 0;
+  color: #2d3748;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 1rem;
+  font-size: 1.5rem;
+  font-weight: 600;
 }
 
 .threads-list {
-  space-y: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
 .thread-item {
-  border: 1px solid #e9ecef;
-  border-radius: 8px;
-  padding: 20px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.5rem;
   cursor: pointer;
-  transition: all 0.2s ease;
-  margin-bottom: 15px;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.8);
 }
 
 .thread-item:hover {
-  border-color: #007bff;
-  box-shadow: 0 2px 8px rgba(0,123,255,0.1);
+  border-color: #667eea;
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15);
+  transform: translateY(-2px);
 }
 
 .thread-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 10px;
+  margin-bottom: 1rem;
 }
 
 .thread-header h4 {
   margin: 0;
-  color: #333;
-  font-size: 1.1em;
+  color: #2d3748;
+  font-size: 1.2rem;
+  font-weight: 600;
 }
 
 .thread-date {
   color: #666;
-  font-size: 0.9em;
+  font-size: 0.9rem;
+  background: rgba(102, 126, 234, 0.1);
+  padding: 0.25rem 0.75rem;
+  border-radius: 15px;
 }
 
 .thread-preview {
-  color: #666;
-  line-height: 1.5;
-  margin: 10px 0;
+  color: #4a5568;
+  line-height: 1.6;
+  margin: 1rem 0;
+  font-size: 1rem;
 }
 
 .thread-meta {
   display: flex;
   justify-content: space-between;
-  font-size: 0.9em;
-  color: #888;
+  font-size: 0.9rem;
+  color: #666;
+  font-weight: 500;
+}
+
+.thread-author {
+  color: #667eea;
+}
+
+.thread-comments {
+  background: rgba(102, 126, 234, 0.1);
+  padding: 0.25rem 0.75rem;
+  border-radius: 15px;
 }
 
 .no-threads {
   text-align: center;
-  padding: 40px;
+  padding: 3rem;
   color: #666;
+  background: rgba(102, 126, 234, 0.05);
+  border-radius: 10px;
 }
 
 .no-threads p {
-  margin: 10px 0;
+  margin: 0.75rem 0;
+  font-size: 1.1rem;
 }
 
 .loading {
   text-align: center;
-  padding: 50px;
-  color: #666;
+  padding: 3rem;
+  color: #4a5568;
+  font-size: 1.2rem;
 }
 
 @media (max-width: 768px) {
+  .book-detail-container {
+    padding: 1rem;
+  }
+  
+  .book-info-section,
+  .threads-section {
+    padding: 1.5rem;
+  }
+  
   .book-content {
     flex-direction: column;
     align-items: center;
-    gap: 20px;
+    gap: 1.5rem;
   }
   
   .book-cover {
@@ -317,7 +394,7 @@ const getPreview = (content) => {
   }
   
   .author-info {
-    gap: 15px;
+    gap: 1rem;
   }
   
   .author-photo {
@@ -327,19 +404,24 @@ const getPreview = (content) => {
   
   .book-header {
     flex-direction: column;
-    gap: 15px;
+    gap: 1rem;
     align-items: stretch;
+  }
+  
+  .book-header h3 {
+    font-size: 1.5rem;
+    text-align: center;
   }
   
   .thread-header {
     flex-direction: column;
     align-items: flex-start;
-    gap: 5px;
+    gap: 0.5rem;
   }
   
   .thread-meta {
     flex-direction: column;
-    gap: 5px;
+    gap: 0.5rem;
   }
 }
 </style>

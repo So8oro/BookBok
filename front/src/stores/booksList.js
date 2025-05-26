@@ -1,27 +1,49 @@
 import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
-import axios from 'axios'
+import api from '@/api/axios'
 
 export const useBooksStore = defineStore('books', () => {
   const books = ref([])
 
-  const fetchBooks = async (categoryId = null) => {
-    let url = 'http://127.0.0.1:8000/api/v1/books/'
-    if (categoryId) url += `?category=${categoryId}`
-
-    const res = await axios.get(url)
-    books.value = res.data
+  const fetchBooks = async (params = {}) => {
+    try {
+      const queryParams = new URLSearchParams()
+      
+      // 카테고리 필터
+      if (params.category) {
+        queryParams.append('category', params.category)
+      }
+      
+      // 검색 필터
+      if (params.search_query) {
+        queryParams.append('search_type', params.search_type || 'all')
+        queryParams.append('search_query', params.search_query)
+      }
+      
+      const url = `/books/${queryParams.toString() ? '?' + queryParams.toString() : ''}`
+      const res = await api.get(url)
+      books.value = res.data
+    } catch (error) {
+      console.error('도서 목록을 불러오는데 실패했습니다:', error)
+      books.value = []
+    }
   }
 
   const getBookById = async (id) => {
-  const res = await axios.get(`http://127.0.0.1:8000/api/v1/books/${id}/`)
-  return res.data
+    try {
+      const res = await api.get(`/books/${id}/`)
+      return res.data
+    } catch (error) {
+      console.error('도서 정보를 불러오는데 실패했습니다:', error)
+      throw error
+    }
   }
 
   return {
     books,
-    fetchBooks, getBookById,
-    }
+    fetchBooks, 
+    getBookById,
+  }
 })
 
 // export const useBooksStore = defineStore('books', () => {
