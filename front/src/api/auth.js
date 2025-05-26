@@ -13,3 +13,11 @@ export async function loginUser({ email, password }) {
   return res.data  // { access, refresh }
 }
 
+// 구글 소셜 로그인
+export async function googleLogin(googleToken) {
+  const res = await api.post('/accounts/google/', { 
+    access_token: googleToken 
+  })
+  return res.data  // { access, refresh, user }
+}
+

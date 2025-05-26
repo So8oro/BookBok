@@ -1,6 +1,6 @@
 // src/stores/auth.js
 import { defineStore } from 'pinia'
-import { loginUser } from '@/api/auth'
+import { loginUser, googleLogin } from '@/api/auth'
 
 export const useAuthStore = defineStore('auth', {
   state: () => ({
@@ -21,6 +21,19 @@ export const useAuthStore = defineStore('auth', {
       localStorage.setItem('refresh', data.refresh)
       localStorage.setItem('user', JSON.stringify(data.user)) // 사용자 정보 저장
     },
+    
+    async loginWithGoogle(googleToken) {
+      const data = await googleLogin(googleToken)
+      this.accessToken = data.access
+      this.refreshToken = data.refresh
+      this.user = data.user
+      this.isAuthenticated = true
+
+      localStorage.setItem('access', data.access)
+      localStorage.setItem('refresh', data.refresh)
+      localStorage.setItem('user', JSON.stringify(data.user))
+    },
+    
     logout() {
       this.accessToken = null
       this.refreshToken = null

@@ -24,7 +24,7 @@
       <div class="author-section">
         <h4>작가 정보</h4>
         <div class="author-info">
-          <img :src="targetBook.author.photo" alt="작가 사진" class="author-photo" />
+          <img :src="targetBook.author.photo" alt="author-photo" class="author-photo" />
           <div class="author-details">
             <h5>{{ targetBook.author.name }}</h5>
             <p>{{ targetBook.author.info }}</p>
@@ -109,6 +109,7 @@ const formatDate = (dateString) => {
 const getPreview = (content) => {
   return content.length > 100 ? content.substring(0, 100) + '...' : content
 }
+
 </script>
 
 <style scoped>
