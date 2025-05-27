@@ -65,6 +65,9 @@
       </div>
     </section>
 
+    <!-- 추천 도서 섹션 -->
+    <BookRecommendations />
+
     <!-- CTA 섹션 -->
     <section class="cta-section">
       <div class="cta-content card">
@@ -85,6 +88,7 @@
 
 <script setup>
 import { useAuthStore } from '@/stores/auth'
+import BookRecommendations from '@/components/BookRecommendations.vue'
 
 const auth = useAuthStore()
 </script>
