@@ -23,6 +23,15 @@ class Book(models.Model):
 
 class Tag(models.Model):
     name = models.CharField(max_length=100)
+    category = models.ForeignKey('tags.TagCategory', on_delete=models.CASCADE, related_name='tags', null=True, blank=True)
+    description = models.TextField(blank=True)
+    is_active = models.BooleanField(default=True)
+    
+    class Meta:
+        ordering = ['category__order', 'name']
+    
+    def __str__(self):
+        return f"#{self.name}"
 
 
 class TagRating(models.Model):

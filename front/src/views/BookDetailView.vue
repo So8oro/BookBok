@@ -33,6 +33,9 @@
       </div>
     </div>
 
+    <!-- 태그 평가 섹션 -->
+    <BookTagRating :book-id="bookId" />
+
     <!-- 쓰레드 목록 섹션 -->
     <div class="threads-section">
       <h3>📝 이 책에 대한 토론 ({{ targetBook.threads?.length || 0 }})</h3>
@@ -72,6 +75,7 @@ import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import api from '@/api/axios'
+import BookTagRating from '@/components/BookTagRating.vue'
 
 const route = useRoute()
 const router = useRouter()

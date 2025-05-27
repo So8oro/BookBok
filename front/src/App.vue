@@ -13,6 +13,7 @@
           <RouterLink :to="{name: 'main'}" class="nav-link">홈</RouterLink>
           <RouterLink :to="{name: 'threads'}" class="nav-link">쓰레드</RouterLink>
           <RouterLink :to="{name: 'books'}" class="nav-link">도서 목록</RouterLink>
+          <RouterLink :to="{name: 'authors'}" class="nav-link">작가 목록</RouterLink>
         </div>
 
         <div class="nav-auth">

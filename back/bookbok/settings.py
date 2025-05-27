@@ -36,6 +36,7 @@ INSTALLED_APPS = [
     'books',
     'quotes',
     'threads',
+    'tags',
     'rest_framework',
     'corsheaders',
     'django.contrib.admin',

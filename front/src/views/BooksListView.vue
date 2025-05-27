@@ -41,11 +41,23 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
 import BookList from '@/components/BookList.vue'
 
+const route = useRoute()
 const searchType = ref('all')
 const searchQuery = ref('')
+
+onMounted(() => {
+  // URL 쿼리 파라미터에서 검색 조건 가져오기
+  if (route.query.search_type) {
+    searchType.value = route.query.search_type
+  }
+  if (route.query.search_query) {
+    searchQuery.value = route.query.search_query
+  }
+})
 
 const handleSearch = () => {
   // 검색은 BookList 컴포넌트에서 처리

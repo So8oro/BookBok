@@ -5,6 +5,7 @@ import ThreadDetailView from '@/views/ThreadDetailView.vue'
 import ThreadCreateView from '@/views/ThreadCreateView.vue'
 import BooksListView from '@/views/BooksListView.vue'
 import BookDetailView from '@/views/BookDetailView.vue'
+import AuthorsListView from '@/views/AuthorsListView.vue'
 import LoginView from '@/views/LoginView.vue'
 import RegisterView from '@/views/RegisterView.vue'
 
@@ -50,6 +51,11 @@ const router = createRouter({
       path: '/books/:bookId',
       name: 'book',
       component: BookDetailView
+    },
+    {
+      path: '/authors',
+      name: 'authors',
+      component: AuthorsListView
     }
 
   ],
