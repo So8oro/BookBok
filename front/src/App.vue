@@ -18,6 +18,10 @@
 
         <div class="nav-auth">
           <template v-if="auth.isAuthenticated">
+            <RouterLink :to="{name: 'mypage'}" class="nav-link mypage-link">
+              <span class="mypage-icon">👤</span>
+              마이페이지
+            </RouterLink>
             <span class="user-greeting">{{ auth.user.nickname }}님 환영합니다! 🎉</span>
             <button @click="logout" class="logout-btn">로그아웃</button>
           </template>
@@ -188,6 +192,28 @@ body {
   transform: translateY(-2px);
   box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
   color: white;
+}
+
+.mypage-link {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white !important;
+  border-radius: 20px;
+  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  box-shadow: 0 2px 10px rgba(102, 126, 234, 0.3);
+}
+
+.mypage-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  background: linear-gradient(135deg, #5a67d8, #6b46c1);
+}
+
+.mypage-icon {
+  font-size: 1rem;
 }
 
 /* 메인 컨텐츠 */

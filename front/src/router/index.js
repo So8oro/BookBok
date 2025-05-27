@@ -8,6 +8,7 @@ import BookDetailView from '@/views/BookDetailView.vue'
 import AuthorsListView from '@/views/AuthorsListView.vue'
 import LoginView from '@/views/LoginView.vue'
 import RegisterView from '@/views/RegisterView.vue'
+import MyPageView from '@/views/MyPageView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -56,6 +57,12 @@ const router = createRouter({
       path: '/authors',
       name: 'authors',
       component: AuthorsListView
+    },
+    {
+      path: '/mypage',
+      name: 'mypage',
+      component: MyPageView,
+      meta: { requiresAuth: true }
     }
 
   ],
