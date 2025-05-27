@@ -220,12 +220,11 @@ def get_recommendations(request):
                                     included_properties=['title', 'author', 'description', 'category', 'publisher', 'rating'],
                                     filter=category_filter,
                                     diversity=0.3,  # 카테고리 내에서도 다양성
-                                    # 이미 추천된 것 제외
-                                    excluded_items=[str(book_id) for book_id in recommended_book_ids]
                                 )
                             )
                             
-                            category_ids = [int(rec['id']) for rec in similar_items['recomms']]
+                            category_ids = [int(rec['id']) for rec in similar_items['recomms'] 
+                                          if int(rec['id']) not in recommended_book_ids]
                             content_based_ids.extend(category_ids)
                             
                         except Exception as cat_error:
@@ -244,11 +243,11 @@ def get_recommendations(request):
                                     included_properties=['title', 'author', 'description', 'category', 'publisher', 'rating'],
                                     filter=author_filter,
                                     diversity=0.2,  # 작가 내에서는 유사성 중시
-                                    excluded_items=[str(book_id) for book_id in recommended_book_ids + content_based_ids]
                                 )
                             )
                             
-                            author_ids = [int(rec['id']) for rec in author_items['recomms']]
+                            author_ids = [int(rec['id']) for rec in author_items['recomms'] 
+                                        if int(rec['id']) not in recommended_book_ids + content_based_ids]
                             content_based_ids.extend(author_ids)
                             
                         except Exception as auth_error:
@@ -283,11 +282,11 @@ def get_recommendations(request):
                             included_properties=['title', 'author', 'description', 'category', 'publisher', 'rating'],
                             filter="'rating' >= 4.0",  # 평점 4.0 이상
                             diversity=0.5,  # 높은 다양성
-                            excluded_items=[str(book_id) for book_id in recommended_book_ids]
                         )
                     )
                     
-                    high_rated_ids = [int(rec['id']) for rec in high_rated_recommendations['recomms']]
+                    high_rated_ids = [int(rec['id']) for rec in high_rated_recommendations['recomms'] 
+                                     if int(rec['id']) not in recommended_book_ids]
                     recommended_book_ids.extend(high_rated_ids)
                     
                     logger.info(f"고평점 책 추천: {len(high_rated_ids)}개")
@@ -307,11 +306,11 @@ def get_recommendations(request):
                             return_properties=True,
                             included_properties=['title', 'author', 'description', 'category', 'publisher'],
                             diversity=0.6,  # 매우 높은 다양성
-                            excluded_items=[str(book_id) for book_id in recommended_book_ids]
                         )
                     )
                     
-                    general_ids = [int(rec['id']) for rec in general_recommendations['recomms']]
+                    general_ids = [int(rec['id']) for rec in general_recommendations['recomms'] 
+                                 if int(rec['id']) not in recommended_book_ids]
                     recommended_book_ids.extend(general_ids)
                     
                     logger.info(f"일반 추천: {len(general_ids)}개")

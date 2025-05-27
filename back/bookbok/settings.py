@@ -144,3 +144,18 @@ REST_FRAMEWORK = {
 }
 
 AUTH_USER_MODEL = 'accounts.User'
+
+# Celery 설정
+CELERY_BROKER_URL = 'redis://localhost:6379/0'
+CELERY_RESULT_BACKEND = 'redis://localhost:6379/0'
+CELERY_ACCEPT_CONTENT = ['json']
+CELERY_TASK_SERIALIZER = 'json'
+CELERY_RESULT_SERIALIZER = 'json'
+CELERY_TIMEZONE = TIME_ZONE
+
+# Celery 비동기 태스크 설정
+CELERY_TASK_ALWAYS_EAGER = False  # True로 설정하면 동기 실행
+CELERY_TASK_EAGER_PROPAGATES = True
+
+# Recombee 비동기 처리 설정
+RECOMBEE_USE_ASYNC = False  # True로 설정하면 비동기 처리, False면 동기 처리

@@ -122,7 +122,7 @@
 
       <div v-if="bookTagStats?.total_ratings > 0" class="stats-content">
         <div class="stats-header">
-          <span class="total-ratings">총 {{ bookTagStats.total_ratings }}명이 평가했습니다</span>
+          <span class="total-ratings">총 {{ bookTagStats.total_ratings }}개의 평가가 있습니다</span>
         </div>
         
         <div class="tag-stats-list">
