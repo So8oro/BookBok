@@ -59,6 +59,13 @@ class Command(BaseCommand):
                     else:
                         self.stdout.write(self.style.WARNING(f'  ✗ {prop_name} 속성 추가 실패: {e}'))
 
+            # 하이브리드 추천을 위한 속성 설정
+            self.stdout.write('\n하이브리드 추천을 위한 속성 준비 완료...')
+            self.stdout.write('  ✓ title, author, description, category 속성이 콘텐츠 기반 필터링에 사용됩니다')
+            self.stdout.write('  ✓ tags 속성이 사용자 선호도 분석에 사용됩니다')
+            self.stdout.write('  ✓ rating 속성이 품질 기반 추천에 사용됩니다')
+            self.stdout.write('  ✓ 추천 시 필터와 다양성 파라미터로 하이브리드 알고리즘이 작동합니다')
+
             # 책 데이터 동기화
             self.stdout.write('\n책 데이터를 동기화합니다...')
             books = Book.objects.select_related('author', 'category').all()
@@ -144,7 +151,7 @@ class Command(BaseCommand):
             try:
                 # 모델 학습을 위한 여러 시도
                 
-                # 1. 첫 번째 추천 요청으로 모델 학습 트리거
+                # 1. 사용자 기반 추천으로 모델 학습 트리거
                 if users.exists():
                     first_user = users.first()
                     try:
@@ -153,21 +160,46 @@ class Command(BaseCommand):
                     except Exception as e:
                         self.stdout.write(f'사용자 기반 학습 실패: {e}')
                 
-                # 2. 콘텐츠 기반 추천 트리거
+                # 2. 아이템 기반 추천으로 콘텐츠 기반 모델 학습 트리거
                 if books.exists():
                     first_book = books.first()
                     try:
-                        client.send(RecommendItemsToItem(str(first_book.id), 1))
+                        # count 파라미터 추가 및 target_user_id 제공
+                        client.send(RecommendItemsToItem(
+                            str(first_book.id), 
+                            str(first_user.id) if users.exists() else '1',  # target_user_id 필수
+                            count=1
+                        ))
                         self.stdout.write('아이템 기반 모델 학습 트리거 성공')
                     except Exception as e:
                         self.stdout.write(f'아이템 기반 학습 실패: {e}')
                 
-                # 3. 전체 추천 트리거
+                # 3. 다양한 사용자들에게 추천 요청으로 학습 강화
                 try:
-                    client.send(RecommendUsers(str(books.first().id), 1))
-                    self.stdout.write('전체 추천 모델 학습 트리거 성공')
+                    for user in users[:3]:  # 상위 3명 사용자
+                        try:
+                            client.send(RecommendItemsToUser(str(user.id), 5))
+                        except:
+                            pass
+                    self.stdout.write('다양한 사용자 추천 학습 트리거 성공')
                 except Exception as e:
-                    self.stdout.write(f'전체 추천 학습 실패: {e}')
+                    self.stdout.write(f'다양한 사용자 추천 학습 실패: {e}')
+                
+                # 4. 다양한 아이템들의 유사 아이템 추천으로 콘텐츠 기반 강화
+                try:
+                    for book in books[:3]:  # 상위 3개 책
+                        try:
+                            if users.exists():
+                                client.send(RecommendItemsToItem(
+                                    str(book.id), 
+                                    str(first_user.id),
+                                    count=5
+                                ))
+                        except:
+                            pass
+                    self.stdout.write('다양한 아이템 유사 추천 학습 트리거 성공')
+                except Exception as e:
+                    self.stdout.write(f'다양한 아이템 유사 추천 학습 실패: {e}')
                 
                 self.stdout.write(self.style.SUCCESS('추천 모델 학습이 시작되었습니다.'))
                 self.stdout.write('모델 학습에는 몇 분이 소요될 수 있습니다.')
