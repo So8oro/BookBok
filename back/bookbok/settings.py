@@ -11,6 +11,11 @@ https://docs.djangoproject.com/en/4.2/ref/settings/
 """
 
 from pathlib import Path
+import os
+from dotenv import load_dotenv
+
+# .env 파일 로드
+load_dotenv()
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -159,3 +164,6 @@ CELERY_TASK_EAGER_PROPAGATES = True
 
 # Recombee 비동기 처리 설정
 RECOMBEE_USE_ASYNC = False  # True로 설정하면 비동기 처리, False면 동기 처리
+
+# OpenAI API 설정
+OPENAI_API_KEY = os.getenv('OPENAI_API_KEY')
